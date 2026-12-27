@@ -1,0 +1,18 @@
+version: 1
+project:
+  title: Nucleon FX
+  description: Free, open-source guitar plugins for Windows and macOS
+  plugins:
+    - https://github.com/myst-contrib/myst-listing/releases/download/v0.1.17/plugin.mjs
+  toc:
+    - file: index.md
+    - title: Plugins
+      children:
+        - pattern: plugins/*.md
+    - file: installing.md
+site:
+  template: book-theme
+  options:
+    style: style.css
+    logo_text: Nucleon FX
+    favicon: favicon.png

@@ -1,0 +1,24 @@
+/* The look of the site. Change --accent first; it goes a long way. */
+:root { --accent: #ffd21f; --card: #ffffff; --edge: #d9dde2; }
+.dark { --accent: #ffd21f; --card: #1b1b1d; --edge: #37373b; }
+html.dark, .dark body, .dark .myst-top-nav { background: #0f0f10; }
+
+/* Gallery cards: screenshot edge to edge, no frame around it */
+.myst-listing-gallery .myst-card { background: var(--card); border-color: var(--edge); border-radius: 12px; box-shadow: none; margin: 0; }
+.myst-listing-gallery .myst-card:hover { border-color: var(--accent); }
+.myst-listing-gallery .myst-card-body { padding: 0 0 .75rem; }
+.myst-listing-gallery .myst-listing-cover { aspect-ratio: 16 / 9 !important; padding: 0 !important; border-radius: 0 !important; background-size: cover !important; background-color: var(--edge) !important; }
+.myst-listing-gallery .myst-listing-title,
+.myst-listing-gallery .myst-listing-description,
+.myst-listing-gallery .myst-listing-tags { margin-left: 1rem !important; margin-right: 1rem !important; }
+.myst-listing-gallery .myst-listing-title { font-size: 1.2rem !important; }
+
+/* Download buttons */
+article a.button, article a[class*="button"] { background: var(--accent); color: #111; border: 0; border-radius: 8px; padding: .7rem 1.2rem; font-weight: 600; }
+.dark article a.button, .dark article a[class*="button"] { color: #111; }
+article img { border-radius: 12px; }
+article h2 { margin-top: 2.25rem; }
+.myst-listing-gallery .myst-listing-tags { max-height: none !important; }
+@media (min-width: 1024px) { .myst-listing-gallery { grid-template-columns: repeat(3, minmax(0, 1fr)) !important; } }
+article a.button, article a[class*="button"] { margin: 0 .5rem .5rem 0; }
+.myst-top-nav { border-bottom: 3px solid; border-image: linear-gradient(90deg, #9dff2e, #ffd21f, #ff2d46, #2e7dff, #a92eff) 1; }

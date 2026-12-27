@@ -1,0 +1,47 @@
+name: Site
+on:
+  push:
+    branches: [main]
+  schedule:
+    - cron: "17 3 * * *"   # nightly, 03:17 UTC
+  workflow_dispatch:        # "Run workflow" button
+
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+  actions: write            # only for the keep-alive step
+
+concurrency:
+  group: pages
+  cancel-in-progress: false
+
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    env:
+      GITHUB_TOKEN: ${{ github.token }}
+    steps:
+      - uses: actions/checkout@v4
+      # GitHub switches nightly runs off after 60 days without activity in a public repo.
+      - name: Keep the nightly run alive
+        run: gh workflow enable site.yml --repo "$GITHUB_REPOSITORY"
+      - name: Collect plugins from GitHub
+        run: python3 scripts/build_gallery.py
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - run: npm install -g mystmd@1.15.0
+      - uses: actions/configure-pages@v5
+        id: pages
+      - run: myst build --html
+        env:
+          BASE_URL: ${{ steps.pages.outputs.base_path }}
+      - uses: actions/upload-pages-artifact@v3
+        with:
+          path: _build/html
+      - uses: actions/deploy-pages@v4
+        id: deployment

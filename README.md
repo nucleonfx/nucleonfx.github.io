@@ -1,0 +1,39 @@
+# Nucleon FX plugin gallery
+
+A site that fills itself from GitHub. Every night it finds the public repositories of
+`owner` (in `config.json`) with the topic `vst-plugin`, and makes a card and a page for each plugin.
+
+## Set up once
+
+1. Put the contents of this folder in a new public repository called `<owner>.github.io`. Include the hidden folder `.github`.
+2. Check `owner` in `config.json`.
+3. In that repository: *Settings → Pages → Source*: **GitHub Actions**.
+4. *Actions → Site → Run workflow*.
+
+The site is then at `https://<owner>.github.io`.
+
+## Add a plugin repository
+
+1. Add the **topic** `vst-plugin`: on the repository's main page, the gear next to *About*. A topic is not the same as a git tag.
+2. Publish a release. Drafts and pre-releases are skipped. File names must contain `Windows`, `macOS` or `Linux`.
+3. Recommended: add `docs/gallery.json`. Without it, the repository gets one simple card from its name and description.
+
+A new plugin or version appears after the next nightly run, or straight away with *Run workflow*.
+Remove the topic to take a repository off the site.
+
+## docs/gallery.json
+
+| Field | Meaning |
+|---|---|
+| `formats` | `["VST3"]` or `["VST3", "AU"]`; decides the install text |
+| `signed` | `true` once the plugins are signed and notarised; the Terminal step then disappears |
+| `manual` | path of the manual in the repository |
+| `notes` | lines shown on every page of this repository |
+| `download_note` | line under the download buttons |
+| `plugins` | one entry per plugin: `name`, `file` (bundle name without .vst3), `description`, `about`, `tags` (three at most), `picture`, `thumbnail` (16:9), `audio` (mp3), `order` |
+
+Pictures and sound that do not exist yet are left out, so an `audio` path can be filled in early.
+
+## Look and text
+
+`style.css` for the look, `index.md` for the front page, `installing.md` for the install help.
