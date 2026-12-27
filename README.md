@@ -30,10 +30,21 @@ Remove the topic to take a repository off the site.
 | `manual` | path of the manual in the repository |
 | `notes` | lines shown on every page of this repository |
 | `download_note` | line under the download buttons |
-| `plugins` | one entry per plugin: `name`, `file` (bundle name without .vst3), `description`, `about`, `tags` (three at most), `picture`, `thumbnail` (16:9), `audio` (mp3), `order` |
+| `plugins` | one entry per plugin: `name`, `file` (bundle name without .vst3), `description`, `about`, `tags` (three at most), `types` (optional, see below), `picture`, `thumbnail` (16:9), `audio` (mp3), `order` |
 
 Pictures and sound that do not exist yet are left out, so an `audio` path can be filled in early.
 
+## Filter buttons
+
+The buttons above the gallery come from `types` in `config.json`: the name of the button, then the tags that belong to it.
+A plugin with the tag `delay` appears under *Delay* by itself. A button only shows when at least one plugin belongs to it.
+
+For a plugin that belongs under more buttons than its three tags can say, add this to its entry in `docs/gallery.json`:
+
+    "types": ["Multi-effect", "Delay", "Reverb"]
+
+A filter has its own address, for example `https://nucleonfx.github.io/?type=delay`.
+
 ## Look and text
 
-`style.css` for the look, `index.md` for the front page, `installing.md` for the install help.
+`style.css` for the look and the number of columns (at the bottom), `index.md` for the front page, `installing.md` for the install help.

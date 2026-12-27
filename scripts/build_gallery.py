@@ -2,8 +2,8 @@
 """Fill the site from GitHub: every public repo of OWNER with the topic TOPIC and a
 published release becomes one or more gallery cards with a page each.
 
-A repo can describe itself in docs/gallery.json (several plugins, pictures, sound,
-install names). Without that file it gets one card made from its name and description.
+A repo can describe itself in docs/gallery.json (several plugins, pictures,
+effect types, install names). Without that file it gets one card made from its name and description.
 Standard library only."""
 import base64, json, os, re, sys, urllib.error, urllib.parse, urllib.request
 from pathlib import Path
@@ -75,6 +75,19 @@ def downloads(release):
             found[label] = min(hits, key=lambda a: next(i for i, t in enumerate(types) if a["name"].lower().endswith(t)))
     return found
 
+def effect_types(plugin):
+    """The filter buttons a plugin belongs to. Its own "types" come first; without
+    them, its tags are looked up in the "types" list of config.json."""
+    words = {w.lower() for w in plugin.get("types") or plugin.get("tags", [])}
+    return [label for label, names in CFG.get("types", {}).items() if words & {label.lower(), *names}]
+
+def write_filters(kinds):
+    """filters.md: the filter buttons, only for types that have a plugin."""
+    buttons = [{"label": label, "plugins": [slug for slug, types in kinds.items() if label in types]}
+               for label in CFG.get("types", {})]
+    data = {"total": len(kinds), "types": [b for b in buttons if b["plugins"]]}
+    (ROOT / "filters.md").write_text("```{anywidget} ./gallery-filter.mjs\n" + q(data) + "\n```\n", encoding="utf-8")
+
 def install_steps(files, bundle, formats, signed):
     vst3 = f"`{bundle}.vst3`" if bundle else "the `.vst3`"
     out = []
@@ -106,7 +119,7 @@ def main():
     out.mkdir(exist_ok=True)
     for old in out.glob("*.md"):
         old.unlink()
-    cards, seen = [], set()
+    cards, seen, kinds = [], set(), {}
     for repo in sorted(find_repos(), key=lambda r: r["name"].lower()):
         release = get(f"{API}/repos/{repo['full_name']}/releases/latest")  # no drafts, no pre-releases
         files = downloads(release) if release else {}
@@ -125,6 +138,7 @@ def main():
             if slug in seen:
                 sys.exit(f"Two plugins are called '{name}'. Give one of them another name.")
             seen.add(slug)
+            kinds[slug] = effect_types(p)
             picture, audio = raw_url(repo, p.get("picture")), raw_url(repo, p.get("audio"))
             thumb = raw_url(repo, p.get("thumbnail")) or picture
             page = ["---", f"title: {q(name)}", f"description: {q(text)}", "site:", "  hide_outline: true", "---", "", text, ""]
@@ -150,10 +164,11 @@ def main():
             if thumb:
                 card["thumbnail"] = thumb
             cards.append((p.get("order", 100), name, card))
-            print(f"add  {name} {version}: {', '.join(files)}")
+            print(f"add  {name} {version}: {', '.join(files)} [{', '.join(kinds[slug]) or 'no effect type'}]")
     cards.sort(key=lambda c: c[:2])
     (ROOT / "gallery.yml").write_text(
         "".join("- " + "\n  ".join(f"{k}: {q(v)}" for k, v in c.items()) + "\n" for *_, c in cards) or "[]\n", encoding="utf-8")
+    write_filters(kinds)
     if not cards:
         sys.exit(f"No plugins found for {OWNER} with topic '{TOPIC}'. The site was not updated.")
 

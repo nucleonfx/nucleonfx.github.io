@@ -10,6 +10,9 @@ site:
 
 Free, open-source guitar effects. VST®3 for Windows and macOS, Audio Unit for macOS.
 
+```{include} filters.md
+```
+
 :::{listing}
 :source: yaml
 :path: gallery.yml

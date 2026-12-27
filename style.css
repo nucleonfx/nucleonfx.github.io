@@ -19,6 +19,13 @@ article a.button, article a[class*="button"] { background: var(--accent); color:
 article img { border-radius: 12px; }
 article h2 { margin-top: 2.25rem; }
 .myst-listing-gallery .myst-listing-tags { max-height: none !important; }
-@media (min-width: 1024px) { .myst-listing-gallery { grid-template-columns: repeat(3, minmax(0, 1fr)) !important; } }
 article a.button, article a[class*="button"] { margin: 0 .5rem .5rem 0; }
 .myst-top-nav { border-bottom: 3px solid; border-image: linear-gradient(90deg, #9dff2e, #ffd21f, #ff2d46, #2e7dff, #a92eff) 1; }
+
+/* Front page: use the whole width, and more columns on wider screens */
+article:has(.myst-listing-gallery) > * { grid-column: page !important; }
+.myst-listing-gallery { grid-template-columns: minmax(0, 1fr) !important; }
+@media (min-width: 560px) { .myst-listing-gallery { grid-template-columns: repeat(2, minmax(0, 1fr)) !important; } }
+@media (min-width: 800px) { .myst-listing-gallery { grid-template-columns: repeat(3, minmax(0, 1fr)) !important; } }
+@media (min-width: 1000px) { .myst-listing-gallery { grid-template-columns: repeat(4, minmax(0, 1fr)) !important; } }
+@media (min-width: 1400px) { .myst-listing-gallery { grid-template-columns: repeat(5, minmax(0, 1fr)) !important; } }

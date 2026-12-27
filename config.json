@@ -2,5 +2,16 @@
   "owner": "nucleonfx",
   "topic": "vst-plugin",
   "screenshot": "docs/screenshot.png",
-  "audio_demo": "docs/demo.mp3"
+  "audio_demo": "docs/demo.mp3",
+  "types": {
+    "Delay": ["delay", "echo"],
+    "Reverb": ["reverb"],
+    "Modulation": ["modulation", "detune", "chorus", "flanger", "phaser", "tremolo", "vibrato"],
+    "Drive": ["drive", "overdrive", "distortion", "fuzz", "saturation"],
+    "Amplifier": ["amplifier", "amp", "cabinet"],
+    "EQ": ["eq", "equalizer", "filter"],
+    "Dynamics": ["dynamics", "gate", "noise gate", "compressor", "limiter"],
+    "Synth": ["synth", "synthesizer"],
+    "Multi-effect": ["multi-effect", "rack"]
+  }
 }
